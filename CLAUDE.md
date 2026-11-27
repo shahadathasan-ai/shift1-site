@@ -82,7 +82,7 @@ Self-contained page for the *Shuffle* screenplay (horror short). Reached from th
 ### icarus-progress/ — gated Icarus progress page (added 27 Nov 2026)
 For an investor: two silent Slate test videos side by side. **Week 1** = `week1.mp4` (Icarus test 01, the hall
 fly-through with the eye alien, Blender, code only) and **Week 3** = `week3.mp4` (test 84, the entrance scene).
-Same SHA-256 gate as `read/shuffle.html`; **password `icarus`**; noindex; videos only load after the password.
+Same SHA-256 gate as `read/shuffle.html`; **password `Laurel`** (any capitals); noindex; videos only load after the password.
 Not linked from anywhere on the site. Obscurity only: the video files are public to anyone who has the file link.
 
 ### read/pdfs/
