@@ -78,6 +78,16 @@
       document.getElementById('page').style.display = 'block';
       document.querySelectorAll('video[data-src]').forEach(function (v) { v.src = v.dataset.src; });
       try { sessionStorage.setItem('s1-icarus', '1'); } catch (e) {}
+      track('icarus-progress: unlocked');
+      document.querySelectorAll('video[data-src]').forEach(function (v) {
+        v.addEventListener('play', function () { track('icarus-progress: played ' + v.dataset.src.replace('.mp4', '')); }, { once: true });
+      });
+    }
+    // GoatCounter events (shift1.goatcounter.com). Waits for the counter script if it hasn't loaded yet.
+    function track(name, n) {
+      n = n || 0;
+      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+      else if (n < 20) setTimeout(function () { track(name, n + 1); }, 250);
     }
     async function sha(t) {
       var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
@@ -91,5 +101,7 @@
       else document.getElementById('err').textContent = 'That password isn\u2019t right.';
     });
   </script>
+<script data-goatcounter="https://shift1.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
