@@ -40,6 +40,9 @@
     .week { font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:18px; }
     .week3 .week { color:var(--accent); }
     .note { color:var(--muted); font-size:13px; }
+    .fs { margin-left:10px; background:none; border:1px solid var(--line); color:var(--text); border-radius:6px;
+      font:400 12px Inter,sans-serif; padding:4px 9px; cursor:pointer; }
+    .fs:hover { border-color:var(--accent); color:var(--accent); }
   </style>
 </head>
 <body>
@@ -61,11 +64,11 @@
     <div class="grid">
       <figure>
         <video data-src="week1.mp4" poster="week1.jpg" controls playsinline preload="none"></video>
-        <figcaption><span class="week">Week 1</span><span class="note">First test</span></figcaption>
+        <figcaption><span class="week">Week 1</span><span class="note">First test <button class="fs" type="button">Full screen</button></span></figcaption>
       </figure>
       <figure class="week3">
-        <video data-src="week3.mp4" poster="week3.jpg" controls playsinline preload="none"></video>
-        <figcaption><span class="week">Week 3</span><span class="note">Opening scene</span></figcaption>
+        <video data-src="demo.mp4" poster="demo.jpg" controls playsinline preload="none"></video>
+        <figcaption><span class="week">4 weeks later</span><span class="note">Demo · sound on <button class="fs" type="button">Full screen</button></span></figcaption>
       </figure>
     </div>
   </main>
@@ -83,6 +86,18 @@
         v.addEventListener('play', function () { track('icarus-progress: played ' + v.dataset.src.replace('.mp4', '')); }, { once: true });
       });
     }
+    // Full screen: the button under each video, or double-click the video (iPhone uses its own video player).
+    function fullscreen(v) {
+      if (v.requestFullscreen) v.requestFullscreen();
+      else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      if (v.paused) v.play().catch(function () {});
+    }
+    document.querySelectorAll('figure').forEach(function (fig) {
+      var v = fig.querySelector('video'), b = fig.querySelector('.fs');
+      if (b) b.addEventListener('click', function () { fullscreen(v); });
+      v.addEventListener('dblclick', function () { fullscreen(v); });
+    });
     // GoatCounter events (shift1.goatcounter.com). Waits for the counter script if it hasn't loaded yet.
     function track(name, n) {
       n = n || 0;
