@@ -85,7 +85,7 @@ fly-through with the eye alien, Blender, code only) and **Week 3** = `week3.mp4`
 Same SHA-256 gate as `read/shuffle.html`; **password `Laurel`** (any capitals); noindex; videos only load after the password.
 GoatCounter tracks the page view plus events "icarus-progress: unlocked" / "played week1" / "played demo".
 **11 Dec 2026:** right-hand video changed from Week 3 to **"4 weeks later"** = `demo.mp4` (full Icarus investor demo v14,
-2:20, with sound; web copy crf 22, 66 MB, under GitHub's 100 MB limit; poster `demo.jpg` = the fishbowl). Left stays Week 1.
+2:20, with sound; web copy crf 22, 66 MB, under GitHub's 100 MB limit; no poster: the box stays black until played, his choice). Left stays Week 1.
 Each video has a "Full screen" button under it, and double-click also goes full screen. week3.mp4/jpg stay in the repo, unused.
 Not linked from anywhere on the site. Obscurity only: the video files are public to anyone who has the file link.
 
